@@ -15,6 +15,7 @@ A beautiful, romantic, and interactive **Happy Birthday Wishing Website** featur
 - **Cake & Candle Opening Animation:** An animated birthday cake with glowing candle lights, confetti showers, and animated birthday text reveal.
 - **Romantic Pink Theme:** Custom HSL rose-pink aesthetic, glassmorphism card overlays, and subtle floating heart animations.
 - **Interactive 3D Book Letter:** A 3D flip-book memory card with floating photo frames and customizable heartfelt notes.
+- **Animated Memory Lane:** An interactive group-photo flipbook with page-turn motion and birthday wishes.
 - **Envelope & Draggable Love Notes:** Interactive envelope with multiple draggable love letter cards for a surprise note experience.
 - **Mini Diary Note:** A subtle bottom letter popup for quick extra wishes.
 - **Fully Responsive:** Smooth animations and responsive layout for mobile, tablet, and desktop screens.
@@ -41,9 +42,9 @@ The app will start locally (typically at `http://localhost:5173`).
 
 ## 🛠️ How to Customize
 
-1. **Names & Date:** Update names and birth date in `src/pages/Home.jsx`, `src/pages/LoveLetter.jsx`, `src/components/OpeningAnimation.jsx`, and `src/components/BookCanvas.jsx`.
-2. **Messages:** Customize the messages in `lettersData` inside `src/pages/LoveLetter.jsx` and `src/components/BookCanvas.jsx`.
-3. **Photos:** Replace `src/assets/orihime.jpg` with your recipient's photo.
+1. **Names & Date:** Update names and birth date in `src/pages/Home.jsx`, `src/pages/Letter.jsx`, `src/components/OpeningAnimation.jsx`, and `src/components/BookCanvas.jsx`.
+2. **Messages:** Customize the messages in `lettersData` inside `src/pages/Letter.jsx` and `src/components/BookCanvas.jsx`.
+3. **Photos:** Replace `src/assets/photo_2026-12-29_00-00-22.jpg` with your recipient's photo.
 
 ---
 
