@@ -1,56 +1,52 @@
-import React, { useEffect, useRef, useState } from 'react'
-import heartImg from '../assets/heart.png'
-
-const LoveLetter = () => {
+import React, { useRef, useState } from 'react'
+import { Link } from 'react-router'
+const Letter = () => {
     const lettersData = [
         {
             id: 1,
-            name: "Mico",
-            msg: "Wish you the happiest birthday",
+            name: "Rakib",
+            msg: "Happy Birthday, Vuski Sumon! Here's to another year of questionable decisions 😂",
         },
         {
             id: 2,
-            name: "Mico",
-            msg: "One picture from you can change my whole day, my whole mood, my whole heartbeat.",
+            name: "Rakib",
+            msg: "Another year older, still single, and still my favorite bro. Keep winning! 🤣",
         },
         {
             id: 3,
-            name: "Mico",
-            msg: "Even through screens and pixels, your laugh reaches me like sunlight through a window—warm, real, and impossible to forget.",
+            name: "Rakib",
+            msg: "Wishing you happiness, success, money, and unlimited peace this year! 🎉",
         },
         {
             id: 4,
-            name: "Mico",
-            msg: "Every notification from you feels like a heartbeat whispering, I’m here, and I love you.",
+            name: "Rakib",
+            msg: "Your future has better surprises ahead—hopefully better choices too! 😂",
         },
         {
             id: 5,
-            name: "Mico",
-            msg: "Our messages might travel through wires, but every word you send lands straight in my heart.",
+            name: "Rakib",
+            msg: "Relationships may come and go, but birthday treats are forever. 🍗",
         },
         {
             id: 6,
-            name: "Mico",
-            msg: "Ever since our we met, my heart knew where it wanted to stay— with you, in every soft moment, every smile, every quiet piece of forever.",
+            name: "Rakib",
+            msg: "Heal your heart, prepare the party, and keep smiling, bro! 🎂",
         },
         {
             id: 7,
-            name: "Mico",
-            msg: " but you turned it into a memory my heart refuses to forget. Since then, every moment with you has felt softer, brighter, and filled with a kind of peace only you bring.",
+            name: "Rakib",
+            msg: "May this new chapter bring you plenty of laughs and good memories. Happy Birthday! 🎉",
         },
         {
             id: 8,
-            name: "Mico",
-            msg: "Since our first conversation, you’ve been the quiet spark that changed my world, turning ordinary days into moments that feel beautifully meant to be.",
+            name: "Rakib",
+            msg: "Stay strong, stay happy, and don't forget the birthday treats! 😂",
         },
     ];
     const [openEnvelope, setOpenEnvelope] = useState(false);
-    const [letters, setLetters] = useState([]);
+    const [letters, setLetters] = useState(lettersData);
     const [zIndexCounter, setZIndexCounter] = useState(10);
     const lettersContainerRef = useRef(null);
-    useEffect(() => {
-        setLetters(lettersData);
-    }, []);
     // Drag logic
     const handleMouseDown = (e) => {
         const isTouch = e.type === "touchstart";
@@ -76,7 +72,8 @@ const LoveLetter = () => {
         letterEl.style.left = `${startLeft}px`;
         letterEl.style.top = `${startTop}px`;
         letterEl.style.margin = 0;
-        letterEl.style.zIndex = zIndexCounter;
+        letterEl.style.zIndex = zIndexCounter + 1;
+        setZIndexCounter((current) => current + 1);
 
         const moveAt = (posX, posY) => {
             letterEl.style.left = `${posX - offsetX}px`;
@@ -114,7 +111,10 @@ const LoveLetter = () => {
 
 
     return (
-        <main className='munna h-screen w-full overflow-hidden' style={{background: 'linear-gradient(160deg, #880e4f 0%, #c2185b 40%, #e91e8c 100%)'}}>
+        <main className='munna h-screen w-full overflow-hidden birthday-notes'>
+            <Link to="/" className="letter-back-button">
+                <span aria-hidden="true">←</span> Back Home
+            </Link>
             <section className="munna cssletter z-10">
                 <div className={`envelope ${openEnvelope ? "active" : ""}`}>
                     <button
@@ -127,8 +127,8 @@ const LoveLetter = () => {
                     </button>
                     <div className="munna envelope-flap text-black relative">
                         <div className='munna absolute left-1/2 top-[20%] -translate-x-1/2 flex items-center justify-center flex-col md:gap-y-2'>
-                            <span className='munna font-sriracha md:text-2xl text-lg'>Envelope Of Love</span>
-                            <span className='munna font-dancingScript md:text-3xl text-xl'>Dear Trishaa</span>
+                            <span className='munna font-sriracha md:text-2xl text-lg'>Birthday Notes</span>
+                            <span className='munna font-dancingScript md:text-3xl text-xl'>For Vuski Sumon</span>
                         </div>
                     </div>
                     <div className="munna envelope-folds">
@@ -149,10 +149,10 @@ const LoveLetter = () => {
                                 position: 'absolute',
                                 top: window.innerWidth < 768 ? '53%' : '50%',
                                 left: window.innerWidth < 768 ? '50%' : '50%',
-                                transform: 'none',
+                                transform: 'translate(-50%, -50%)',
                             }}
 
-                            onMouseDown={(e) => handleMouseDown(e, letter.id)}
+                            onMouseDown={handleMouseDown}
                             onTouchStart={handleMouseDown}
                         >
                             <button
@@ -170,36 +170,18 @@ const LoveLetter = () => {
             </section>
 
 
-            {/* ------------------ Heart Beating  */}
-            <div className="munna heart-container absolute top-[20%] md:left-20 left-6">
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 512 512"
-                    className="munna heartBeating md:w-[150px] w-[110px] h-[200px]"
-                >
-                    <path
-                        d="M471.7 73.6c-54.5-46.4-136-38.3-186.4 15.8L256 120.6l-29.3-31.2C176.3 35.3 94.8 27.2 40.3 73.6-18 125.4-13.3 221 43 273.7l187.3 177.6a24 24 0 0032.4 0L469 273.7c56.3-52.8 61-148.3 2.7-200.1z"
-                        fill="#e91e8c"
-                    />
-                </svg>
+            {/* ------------------ Birthday stars */}
+            <div className="munna birthday-star absolute top-[20%] md:left-20 left-6" aria-hidden="true">
+                ★
             </div>
-            <div className="munna heart-container absolute bottom-[10%] md:right-20 right-6 rotate-180">
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 512 512"
-                    className="munna heartBeating md:w-[150px] w-[110px] h-[200px]"
-                >
-                    <path
-                        d="M471.7 73.6c-54.5-46.4-136-38.3-186.4 15.8L256 120.6l-29.3-31.2C176.3 35.3 94.8 27.2 40.3 73.6-18 125.4-13.3 221 43 273.7l187.3 177.6a24 24 0 0032.4 0L469 273.7c56.3-52.8 61-148.3 2.7-200.1z"
-                        fill="#e91e8c"
-                    />
-                </svg>
+            <div className="munna birthday-star birthday-star--second absolute bottom-[10%] md:right-20 right-6" aria-hidden="true">
+                ★
             </div>
-            {/* ------------------ Heart Falling  */}
+            {/* ------------------ Falling party confetti */}
             <div className="munna snowflakes z-0">
-                {[...Array(10)].map((_, i) => (
+                {["#f4b942", "#38bdf8", "#f97316", "#ffffff", "#60a5fa", "#facc15", "#22d3ee", "#fb923c", "#e0f2fe", "#fbbf24"].map((color, i) => (
                     <div key={i} className="munna snowflake">
-                        <img src={heartImg} width="25" alt="Heart" />
+                        <span className="confetti-piece" style={{ backgroundColor: color }} />
                     </div>
                 ))}
             </div>
@@ -207,4 +189,4 @@ const LoveLetter = () => {
     )
 }
 
-export default LoveLetter
+export default Letter

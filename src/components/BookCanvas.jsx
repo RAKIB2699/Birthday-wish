@@ -1,21 +1,21 @@
-import React, { useEffect, useRef } from 'react'
-import orihime from '../assets/orihime.jpg'
+import React, { useCallback, useEffect, useRef } from 'react'
 import { GiCrossMark } from 'react-icons/gi'
+import birthdayPhoto from '../assets/photo_2026-12-29_00-00-22.jpg'
 
 const BookCanvas = ({ active, setActive }) => {
 
     const dropdownRef = useRef(null)
-    const handleClickOutside = (event) => {
+    const handleClickOutside = useCallback((event) => {
         if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
             setActive(true)
         }
-    }
+    }, [setActive])
     useEffect(() => {
         document.addEventListener("mousedown", handleClickOutside)
         return () => {
             document.removeEventListener("mousedown", handleClickOutside)
         }
-    }, [])
+    }, [handleClickOutside])
 
 
     return (
@@ -29,25 +29,20 @@ const BookCanvas = ({ active, setActive }) => {
                 <div className="card1">
                     <div className="cover-text-wrapper">
                         <h4 className="username">
-                            Dear Trishaa<span className="underline"></span>
+                            Dear Vuski Sumon<span className="underline"></span>
                         </h4>
                         <h3 className="cover-title">
                             Happy Birthday!
                         </h3>
                         <p className="cover-subtitle">
-                            A purr-fect message just for you... 💌
+                            A birthday roast just for you... 🎉
                         </p>
                     </div>
 
-                    {/* User Image remains the same */}
                     <div className="userImg">
-                        <img src={orihime} alt="Recipient's Photo" />
+                        <img src={birthdayPhoto} alt="Vuski Sumon wearing a birthday hat" />
                     </div>
 
-                    {/* New Hello Kitty themed decoration */}
-                    <div className="hello-kitty-bow-pattern"></div>
-
-                    {/* Previous decorations, possibly updated for theme */}
                     <div className="card1-decoration-sparkle"></div>
 
                     <svg className="deco-shape top-right-star" viewBox="0 0 100 100">
@@ -68,11 +63,11 @@ const BookCanvas = ({ active, setActive }) => {
 
                         {/* Swapping back to H2 to match the original CSS targeting */}
                         <div className="card2-message-text italic">
-                            <article style={{ marginBottom: '8px' }}>Happy Birthday, Trishaa ❤️</article>
-                            <article style={{ marginBottom: '10px' }}>From the moment we met, something in my life shifted—like the universe quietly guiding me toward someone meant for me.You brought warmth into the parts of me I didn’t even know were cold, And you expanded my days with a dimension I can only call my own.</article>
-                            <article style={{ marginBottom: '10px' }}>On your birthday, I just want you to know this: I want you with me in every chapter, every storm, every sunshine, every tomorrow. No matter what comes, I’ll be on your side—always. I’ll choose you, protect you, stand with you, and love you in ways that remind you you’re never alone.</article>
-                            <article style={{ marginBottom: '10px' }}>You’re not just another year older today… <br />
-                                you’re the reason my life feels softer, brighter, and endlessly worth living. Happy Birthday.</article>
+                            <article style={{ marginBottom: '8px' }}>🎂 Happy Birthday, Vuski Sumon! 😂❤️</article>
+                            <article style={{ marginBottom: '10px' }}>Another year older, but still single! Congratulations on your new chapter, bro! 🤣💔</article>
+                            <article style={{ marginBottom: '10px' }}>May your life be filled with happiness, success, money, and unlimited peace. Don't worry about the past—your future has better surprises (hopefully better choices too! 😂).</article>
+                            <article style={{ marginBottom: '10px' }}>Remember, bro, relationships may come and go, but birthday treats are forever! So heal your heart and prepare the party! 🍗😂</article>
+                            <article style={{ marginBottom: '10px' }}>Stay strong, stay happy, and keep smiling, Happy Birthday! 🎉❤️</article>
                         </div>
 
                         <div className="card2-decoration"></div> {/* Decoration */}
@@ -91,7 +86,7 @@ const BookCanvas = ({ active, setActive }) => {
                         <div className="confetti-dots"></div>
 
                         <p className="signature">
-                            Your Best Friend, Mico
+                            Biased Rakib
                         </p>
                     </div>
                 </div>

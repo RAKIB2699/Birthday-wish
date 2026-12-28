@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import './App.css'
-import './LoveLetter.css'
+import './Letter.css'
 import './BookCanvas.css'
 import { createBrowserRouter, createRoutesFromElements, Route, RouterProvider } from 'react-router'
 import Layout from './layout/Layout'
 import Home from './pages/Home'
-import LoveLetter from './pages/LoveLetter'
+import Letter from './pages/Letter'
+import Memory from './pages/Memory'
 import Test from './pages/Test'
 import OpeningAnimation from './components/OpeningAnimation'
 
@@ -15,7 +16,8 @@ const App = () => {
     <Route>
       <Route path='/' element={<Layout />}>
         <Route index element={<Home />}></Route>
-        <Route path='love-Letter' element={<LoveLetter />}></Route>
+        <Route path='letter' element={<Letter />}></Route>
+        <Route path='memory' element={<Memory />}></Route>
         <Route path='test' element={<Test />}></Route>
       </Route>
     </Route>

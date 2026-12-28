@@ -2,46 +2,47 @@ import React, { useEffect } from 'react'
 import '../Opening.css'
 
 const OpeningAnimation = ({ animateOut }) => {
+  useEffect(() => {
+    let frameId;
+    const timerId = setTimeout(() => {
+      const end = Date.now() + 2600;
+      const colors = ["#f4b942", "#38bdf8", "#ffffff", "#f97316", "#2563eb"];
 
-  const makeItRain = () => {
-    let disabled = true;
-    const end = Date.now() + 2000;
+      const frame = () => {
+        window.confetti({
+          particleCount: 3,
+          angle: 60,
+          spread: 70,
+          startVelocity: 48,
+          origin: { x: 0 },
+          colors,
+        });
 
-    const colors = ["#bb0000", "#ffffff"];
+        window.confetti({
+          particleCount: 3,
+          angle: 120,
+          spread: 70,
+          startVelocity: 48,
+          origin: { x: 1 },
+          colors,
+        });
 
-    const frame = () => {
-      confetti({
-        particleCount: 2,
-        angle: 60,
-        spread: 55,
-        origin: { x: 0 },
-        colors,
-      });
+        if (Date.now() < end) {
+          frameId = requestAnimationFrame(frame);
+        }
+      };
 
-      confetti({
-        particleCount: 2,
-        angle: 120,
-        spread: 55,
-        origin: { x: 1 },
-        colors,
-      });
+      frame();
+    }, 6800);
 
-      if (Date.now() < end) {
-        requestAnimationFrame(frame);
-      } else {
-        disabled = false;
-      }
+    return () => {
+      clearTimeout(timerId);
+      if (frameId) cancelAnimationFrame(frameId);
     };
-
-    frame();
-  };
-
-  setTimeout(() => {
-    makeItRain()
-  }, 6800);
+  }, []);
 
   return (
-    <main className={`w-full h-screen overflow-hidden absolute top-0 left-0 loader-wrapper ${animateOut ? 'slide-up-fade-out' : ''}`} style={{background: 'linear-gradient(160deg, #880e4f 0%, #c2185b 40%, #f06292 80%, #f8bbd0 100%)'}}>
+    <main className={`w-full h-screen overflow-hidden absolute top-0 left-0 loader-wrapper ${animateOut ? 'slide-up-fade-out' : ''}`} style={{background: 'linear-gradient(145deg, #071b33 0%, #123e66 52%, #087e8b 100%)'}}>
       {/* --- SVG Decoration Container --- */}
       <svg className="full-screen-deco" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
         {/* Large, slow-moving circle (soft cloud/bubble) - existing */}
@@ -53,23 +54,23 @@ const OpeningAnimation = ({ animateOut }) => {
         {/* --- NEW RANDOM PARTICLES/CLOUDS --- */}
 
         {/* Reddish particle 1 */}
-        <circle cx="5" cy="50" r="3" fill="#8B0000" className="deco-shape particle-red-1" />
+        <circle cx="5" cy="50" r="3" fill="#f4b942" className="deco-shape particle-red-1" />
         {/* White particle 1 */}
         <circle cx="90" cy="60" r="4" fill="rgba(255, 255, 255, 0.7)" className="deco-shape particle-white-1" />
         {/* Soft pink particle 1 */}
-        <circle cx="40" cy="10" r="6" fill="rgba(255, 192, 203, 0.5)" className="deco-shape particle-pink-1" />
+        <circle cx="40" cy="10" r="6" fill="rgba(56, 189, 248, 0.7)" className="deco-shape particle-pink-1" />
 
         {/* Reddish particle 2 */}
-        <circle cx="70" cy="95" r="2" fill="rgba(139, 0, 0, 0.8)" className="deco-shape particle-red-2" />
+        <circle cx="70" cy="95" r="2" fill="rgba(244, 185, 66, 0.9)" className="deco-shape particle-red-2" />
         {/* White particle 2 */}
         <circle cx="10" cy="5" r="5" fill="rgba(255, 255, 255, 0.6)" className="deco-shape particle-white-2" />
         {/* Soft pink particle 2 */}
-        <circle cx="60" cy="70" r="7" fill="rgba(255, 192, 203, 0.4)" className="deco-shape particle-pink-2" />
+        <circle cx="60" cy="70" r="7" fill="rgba(8, 126, 139, 0.6)" className="deco-shape particle-pink-2" />
 
         {/* More scattered dots for a 'confetti' feel */}
         <circle cx="25" cy="30" r="1" fill="rgba(255, 255, 255, 0.8)" className="deco-shape particle-dot-1" />
-        <circle cx="75" cy="45" r="1.5" fill="rgba(139, 0, 0, 0.7)" className="deco-shape particle-dot-2" />
-        <circle cx="48" cy="88" r="1" fill="rgba(255, 192, 203, 0.9)" className="deco-shape particle-dot-3" />
+        <circle cx="75" cy="45" r="1.5" fill="rgba(244, 185, 66, 0.9)" className="deco-shape particle-dot-2" />
+        <circle cx="48" cy="88" r="1" fill="rgba(56, 189, 248, 0.9)" className="deco-shape particle-dot-3" />
         <circle cx="55" cy="20" r="1.2" fill="rgba(255, 255, 255, 0.9)" className="deco-shape particle-dot-4" />
 
 
@@ -108,8 +109,8 @@ const OpeningAnimation = ({ animateOut }) => {
 
 
           <div className="MUNNA cakeText">
-            <h1 className="MUNNA cakeText-title">Happy 18th Birthday!</h1>
-            <div className="MUNNA cakeText-name">Trishaa <div className="MUNNA cakeText-kitty-bow"></div></div>
+            <h1 className="MUNNA cakeText-title">Happy Birthday!</h1>
+            <div className="MUNNA cakeText-name">Vuski Sumon <span className="MUNNA cakeText-burst" aria-hidden="true">✦</span></div>
           </div>
 
 

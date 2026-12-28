@@ -78,7 +78,7 @@ const SmallLetter = () => {
         >
             x
         </div>
-        <p>Hey Trishaa,<br /><br />Just a little note to say — Happy Birthday! 🎂 Wishing you all the joy, laughter, and love in the world today and always. You deserve every bit of happiness that comes your way.<br /><br />With love, Mico 💕</p>
+        <p>Hey Vuski Sumon,<br /><br />Happy Birthday, bro! 🎂 May your new chapter bring happiness, success, money, and unlimited peace. Heal your heart, smile big, and save room for birthday treats! 🍗😂<br /><br />Biased Rakib 🎉</p>
     </div>
 
     {/* --- NEW SVG DIARY PAGE DECORATION --- */}

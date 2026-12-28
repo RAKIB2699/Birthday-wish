@@ -2,17 +2,17 @@
 :root {
     --envelope-x: 300px;
     --envelope-y: 200px;
-    --envelope-bg: #ffb6d9;
-    --envelope-shadow: #e91e8c;
+    --envelope-bg: #1c4d78;
+    --envelope-shadow: #f4b942;
     --letter-x: 250px;
     --letter-y: calc(250px - 1rem - 10px);
-    --letter-bg: #fff0f5;
-    --letter-shadow: #f4a0c8;
-    --letter-text: #5a0030;
+    --letter-bg: #f4f9ff;
+    --letter-shadow: #76b9e8;
+    --letter-text: #10243d;
     --letter-font: "Sriracha", cursive;
-    --letter-button-text: #c2185b;
-    --heart-bg: #e91e8c;
-    --heart-text: white;
+    --letter-button-text: #f4b942;
+    --heart-bg: #f4b942;
+    --heart-text: #10243d;
 }
 
 @media (min-width: 650px) {
@@ -31,6 +31,74 @@
     font-size: 1em;
     font-family: Arial;
     text-shadow: 0 0 1px #000;
+}
+
+.birthday-notes {
+    background: linear-gradient(145deg, #071b33 0%, #123e66 52%, #087e8b 100%);
+}
+
+.letter-back-button {
+    position: fixed;
+    z-index: 20;
+    top: clamp(1rem, 3vw, 2rem);
+    left: clamp(1rem, 3vw, 2rem);
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .65rem 1rem;
+    border: 1px solid rgba(255, 209, 102, .6);
+    border-radius: 999px;
+    background: rgba(7, 27, 51, .76);
+    color: #f4f9ff;
+    font-family: Inter, sans-serif;
+    font-size: .8rem;
+    font-weight: 700;
+    text-decoration: none;
+    backdrop-filter: blur(12px);
+    transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.letter-back-button:hover {
+    transform: translateX(-3px);
+    background: rgba(244, 185, 66, .18);
+    color: #ffd166;
+}
+
+.letter-back-button:focus-visible {
+    outline: 3px solid #ffd166;
+    outline-offset: 3px;
+}
+
+.confetti-piece {
+    display: block;
+    width: 10px;
+    height: 18px;
+    border-radius: 2px;
+    animation: confetti-spin 1.6s linear infinite;
+}
+
+.birthday-star {
+    color: #f4b942;
+    font-size: clamp(5rem, 13vw, 10rem);
+    line-height: 1;
+    filter: drop-shadow(0 0 20px rgba(244, 185, 66, .7));
+    animation: birthday-star-pulse 2.2s ease-in-out infinite;
+}
+
+.birthday-star--second {
+    animation-delay: 1.1s;
+}
+
+@keyframes confetti-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes birthday-star-pulse {
+    50% {
+        transform: scale(1.16) rotate(12deg);
+    }
 }
 
 @-webkit-keyframes snowflakes-fall {
@@ -184,7 +252,7 @@
 }
 
 .envelope::before {
-    content: "˚ʚ❤︎ɞ˚";
+    content: "★ • ★";
     font-size: 5rem;
     color: white;
     position: absolute;
@@ -268,10 +336,9 @@
     border: none;
     width: 70px;
     aspect-ratio: 1;
-    background: radial-gradient(circle at 60% 65%, var(--heart-bg) 64%, #0000 65%) top left/50% 50%,
-        radial-gradient(circle at 40% 65%, var(--heart-bg) 64%, #0000 65%) top right/50% 50%,
-        conic-gradient(from -45deg at 50% 85.5%, var(--heart-bg) 90deg, #0000 0) bottom/100% 50%;
-    background-repeat: no-repeat;
+    border-radius: 50%;
+    border: 3px solid #fff4d6;
+    background: radial-gradient(circle at 35% 30%, #fff4d6, var(--heart-bg) 72%);
     left: 50%;
     top: 70%;
     transform: translate(-50%, -50%);
@@ -290,10 +357,8 @@
     position: absolute;
     width: 70px;
     aspect-ratio: 1;
-    background: radial-gradient(circle at 60% 65%, #ffffff26 64%, #0000 65%) top left/50% 50%,
-        radial-gradient(circle at 40% 65%, #ffffff26 64%, #0000 65%) top right/50% 50%,
-        conic-gradient(from -45deg at 50% 85.5%, #ffffff26 90deg, #0000 0) bottom/100% 50%;
-    background-repeat: no-repeat;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .24);
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%) scale(0);
@@ -417,7 +482,7 @@
 }
 
 .closeLetter::before {
-    content: "˚ʚ❤︎ɞ˚";
+    content: "✦";
     font-size: 1.5rem !important;
     font-family: var(--letter-font);
     color: var(--letter-button-text);
@@ -442,7 +507,7 @@
 
 @media screen and (max-width: 658px) {
     .envelope::before {
-        content: "˚ʚ❤︎ɞ˚";
+        content: "★ • ★";
         font-size: 50px;
         color: white;
         position: absolute;
@@ -475,29 +540,4 @@
 .box {
     height: 90%;
     max-height: 400px;
-}
-
-.heartBeating {
-    animation: heartbeat 3s infinite;
-    transform-origin: center;
-}
-
-@keyframes heartbeat {
-
-    0%,
-    100% {
-        transform: scale(1);
-    }
-
-    25% {
-        transform: scale(1.1);
-    }
-
-    50% {
-        transform: scale(0.95);
-    }
-
-    75% {
-        transform: scale(1.1);
-    }
 }

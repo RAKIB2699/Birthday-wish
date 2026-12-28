@@ -6,13 +6,12 @@
 }
 
 :root {
-    --color-pink: #ffe0ec;
-    --color-white: #fff0f5;
-    --color-black: #5a0030;
-    --color-text-pink: #e91e8c;
-    --color-heart: #e91e8c;
-    --color-bg-letter: #fff0f5;
-    --color-border: #f4a0c8;
+    --color-blue: #dceeff;
+    --color-white: #f4f9ff;
+    --color-black: #10243d;
+    --color-accent: #f4b942;
+    --color-bg-letter: #f4f9ff;
+    --color-border: #76b9e8;
 }
 
 body {
@@ -21,13 +20,13 @@ body {
     margin: 0;
     padding: 0;
     height: 100vh;
-    background-image: linear-gradient(135deg, #ffe0ec 0%, #ffc2d9 40%, #ffadd0 100%);
+    background-image: linear-gradient(135deg, var(--color-blue) 0%, #a9d8f5 45%, #6eb6df 100%);
 }
 
 #wrapper {
     position: relative;
     background-color: transparent;
-    background-image: linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 1) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, 1) 25%, rgba(255, 255, 255, 1) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 1) 75%, rgba(255, 255, 255, 1) 76%, transparent 77%, transparent);
+    background-image: linear-gradient(0deg, transparent 24%, rgba(16, 36, 61, .08) 25%, rgba(16, 36, 61, .08) 26%, transparent 27%, transparent 74%, rgba(16, 36, 61, .08) 75%, rgba(16, 36, 61, .08) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(16, 36, 61, .08) 25%, rgba(16, 36, 61, .08) 26%, transparent 27%, transparent 74%, rgba(16, 36, 61, .08) 75%, rgba(16, 36, 61, .08) 76%, transparent 77%, transparent);
     height: 100vh;
     background-size: 80px 80px;
     overflow: hidden;
@@ -86,7 +85,7 @@ body {
 
 #btn__letter {
     margin-top: 30px;
-    background-color: var(--color-text-pink);
+    background-color: var(--color-accent);
     outline: none;
     padding: 5px 15px;
     border-radius: 50px;
@@ -100,7 +99,7 @@ body {
 
 #FromRexon {
     margin-top: 30px;
-    background-color: var(--color-text-pink);
+    background-color: var(--color-accent);
     outline: none;
     padding: 5px 15px;
     border-radius: 50px;
@@ -124,15 +123,15 @@ body {
 }
 
 #btn__letter:hover {
-    border-color: var(--color-heart);
-    background-color: var(--color-heart);
+    border-color: var(--color-accent);
+    background-color: #e6a51d;
     color: #fff;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
 
 #FromRexon:hover {
-    border-color: var(--color-heart);
-    background-color: var(--color-heart);
+    border-color: var(--color-accent);
+    background-color: #e6a51d;
     color: #fff;
     box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
 }
@@ -208,7 +207,7 @@ body {
 }
 
 .title .birthday {
-    color: var(--color-text-pink);
+    color: var(--color-accent);
 }
 
 .title .hat {
@@ -241,7 +240,7 @@ body {
     display: flex;
     justify-content: space-around;
     align-items: center;
-    background-color: var(--color-text-pink);
+    background-color: var(--color-accent);
     border-radius: 50px;
     margin-top: 20px;
     font-family: "Sriracha", cursive;
@@ -373,7 +372,7 @@ body {
 .text__cricle {
     width: 100px;
     height: 100px;
-    background-color: var(--color-text-pink);
+    background-color: var(--color-accent);
     border-radius: 50%;
     border: 5px solid var(--color-black);
     display: flex;
@@ -400,13 +399,13 @@ body {
     font-size: 0.7rem;
 }
 
-.fa-heart {
-    color: var(--color-heart);
-    filter: drop-shadow(0 0 3px var(--color-heart));
+.fa-star {
+    color: var(--color-accent);
+    filter: drop-shadow(0 0 3px var(--color-accent));
     animation: scaleHeart 1s infinite linear;
 }
 
-.cricle .fa-heart {
+.cricle .fa-star {
     position: absolute;
     transform: scale(0.85);
 }
@@ -476,7 +475,7 @@ body {
 .decorate_star {
     position: absolute;
     transform: scale(0);
-    background-color: #e91e8c;
+    background-color: var(--color-accent);
     clip-path: polygon(0 50%, 35% 35%, 50% 0, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%);
     animation: scaleCricle 3s var(--t) forwards,
         scaleStar 2s 16s infinite ease-in-out;
